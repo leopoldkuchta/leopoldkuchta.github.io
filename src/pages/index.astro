@@ -1,0 +1,132 @@
+---
+const pillars = [
+  {
+    title: "Pillar One",
+    href: "/pillar-one",
+    description: "Short placeholder description for the first area.",
+    meta: "Meta tag",
+  },
+  {
+    title: "Pillar Two",
+    href: "/pillar-two",
+    description: "Short placeholder description for the second area.",
+    meta: "Meta tag",
+  },
+  {
+    title: "Pillar Three",
+    href: "/pillar-three",
+    description: "Short placeholder description for the third area.",
+    meta: "Meta tag",
+  },
+  {
+    title: "Pillar Four",
+    href: "/pillar-four",
+    description: "Short placeholder description for the fourth area.",
+    meta: "Meta tag",
+  },
+];
+
+const nowItems = [
+  { area: "Area A", text: "Placeholder current focus item." },
+  { area: "Area B", text: "Placeholder current focus item." },
+  { area: "Area C", text: "Placeholder current focus item." },
+  { area: "Area D", text: "Placeholder current focus item." },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Placeholder Name — Home</title>
+  </head>
+  <body class="min-h-screen bg-neutral-50 text-neutral-900 antialiased selection:bg-neutral-900 selection:text-white">
+    <main class="mx-auto max-w-4xl px-6 py-16 sm:py-24">
+      <!-- 1. Hero / One-sentence identity -->
+      <header class="max-w-2xl">
+        <p class="text-sm font-medium tracking-wide text-neutral-500 uppercase">
+          Placeholder Name
+        </p>
+        <h1 class="mt-3 text-3xl font-semibold tracking-tight text-neutral-950 sm:text-4xl">
+          Placeholder headline goes here.
+        </h1>
+        <p class="mt-4 text-base leading-relaxed text-neutral-600">
+          Placeholder intro paragraph introducing your site, focus areas, and links below.
+        </p>
+
+        <div class="mt-6 flex flex-wrap items-center gap-3">
+          <a
+            href="/cv"
+            class="inline-flex items-center rounded-lg bg-neutral-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-neutral-700"
+          >
+            Primary Action
+          </a>
+          <a
+            href="/contact"
+            class="inline-flex items-center rounded-lg border border-neutral-300 bg-white px-4 py-2 text-sm font-medium text-neutral-800 transition hover:border-neutral-400 hover:bg-neutral-100"
+          >
+            Secondary Action
+          </a>
+        </div>
+      </header>
+
+      <!-- 2. 2x2 Pillar Grid -->
+      <section aria-labelledby="pillars-heading" class="mt-14">
+        <h2 id="pillars-heading" class="sr-only">Areas of focus</h2>
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          {
+            pillars.map((pillar) => (
+              <a
+                href={pillar.href}
+                class="group flex flex-col justify-between rounded-xl border border-neutral-200 bg-white p-6 transition hover:border-neutral-400 hover:shadow-sm"
+              >
+                <div>
+                  <div class="flex items-start justify-between gap-4">
+                    <h3 class="text-lg font-semibold text-neutral-900">
+                      {pillar.title}
+                    </h3>
+                    <span
+                      aria-hidden="true"
+                      class="text-neutral-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-neutral-900"
+                    >
+                      ↗
+                    </span>
+                  </div>
+                  <p class="mt-2 text-sm leading-relaxed text-neutral-600">
+                    {pillar.description}
+                  </p>
+                </div>
+                <p class="mt-6 text-xs font-medium tracking-wide text-neutral-400 uppercase">
+                  {pillar.meta}
+                </p>
+              </a>
+            ))
+          }
+        </div>
+      </section>
+
+      <!-- 3. Compact "Now" Strip -->
+      <section aria-labelledby="now-heading" class="mt-14 border-t border-neutral-200 pt-8">
+        <div class="flex items-baseline justify-between gap-4">
+          <h2 id="now-heading" class="text-xs font-semibold tracking-wider text-neutral-500 uppercase">
+            Now
+          </h2>
+          <span class="text-xs text-neutral-400">Updated YYYY-MM</span>
+        </div>
+
+        <ul class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
+          {
+            nowItems.map((item) => (
+              <li class="text-sm leading-relaxed text-neutral-600">
+                <span class="font-medium text-neutral-900">{item.area}:</span>{" "}
+                {item.text}
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>
+
